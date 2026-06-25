@@ -1,0 +1,24 @@
+[project]
+name = "pagoda"
+version = "0.0.1"
+description = "A teaching-grade LLM inference engine with paged KV cache, continuous batching, and pluggable scheduling"
+requires-python = ">=3.10"
+dependencies = [
+    "torch",
+    "transformers",
+    "numpy",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["runner*", "kvcache*", "scheduler*", "engine*", "workloads*"]
+exclude = ["tests*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
