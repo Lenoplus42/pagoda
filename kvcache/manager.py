@@ -68,6 +68,7 @@ class KVCacheManager:
         self.block_size = block_size
 
         # KV per token = layers * (K + V) * heads * head_dim * dtype_bytes.
+        # heads * head_dim = hidden layer embeddings
         # GPT-2 XL: 48 * 2 * 25 * 64 * 2 = 307200 B = 300 KB.
         self.kv_bytes_per_token = (
             model_config.n_layer
@@ -104,6 +105,15 @@ class KVCacheManager:
         a brand-new request of `num_tokens` total tokens would fit.
         """
         return self._blocks_needed(num_tokens, request_id) <= self.num_free_blocks()
+
+    def blocks_needed(self, num_tokens: int, request_id: int | None = None) -> int:
+        """How many *additional* blocks an allocate(num_tokens) would pull
+        from the free list (0 if the request's current blocks already cover
+        it). Lets the scheduler keep a cumulative admission budget across
+        several grants in one pass -- integer math on opaque block counts,
+        never touching blocks itself.
+        """
+        return self._blocks_needed(num_tokens, request_id)
 
     # --- mechanism ---
 
