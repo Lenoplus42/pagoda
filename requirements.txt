@@ -1,0 +1,8 @@
+# Install torch with CUDA support first (CUDA 12.8 build, matches RTX 4080
+# driver which reports CUDA 13.2 -- driver is backward compatible):
+#   pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+#
+# Then install the rest normally:
+#   pip install -r requirements.txt
+transformers==5.11.0
+numpy==2.4.6
